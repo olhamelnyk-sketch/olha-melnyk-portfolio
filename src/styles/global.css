@@ -43,7 +43,7 @@
   --btn-bg: #272a30;
   --btn-text: #ffffff;
   --placeholder: #bebebe;
-  --footer-bg: #8f8987;
+  --footer-bg: #6f6a68; /* darker than Figma (#8f8987) for 4.5:1 with white text */
   --footer-text: #ffffff;
 
   color-scheme: light;
