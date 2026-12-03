@@ -194,11 +194,27 @@ import { contact } from '../data/contact';
       flex-direction: column;
       align-items: flex-start;
     }
-    .links__cv {
-      margin-left: auto;
+    /* Email row and links row share one grid: content on the left,
+       the copy and CV buttons on the same right edge */
+    .email {
+      width: 100%;
+      justify-content: space-between;
     }
     .links {
       width: 100%;
+    }
+    .links__cv {
+      margin-left: auto;
+    }
+  }
+
+  /* Very narrow phones: keep the address on one line */
+  @media (max-width: 380px) {
+    .email {
+      gap: var(--space-12);
+    }
+    .email__address {
+      font-size: 18px;
     }
   }
 </style>
