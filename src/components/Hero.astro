@@ -245,10 +245,11 @@ import { contact } from '../data/contact';
       grid-template-columns: 1fr;
       gap: var(--space-24);
     }
-    /* Sized so the title never takes more than 3 lines on phones */
+    /* As large as the margins allow: "digital experiences." (≈8.45em wide)
+       fills the 16px-margin column, so the title stays on 3 lines */
     .hero__title {
       max-width: none;
-      font-size: clamp(30px, 9vw, 40px);
+      font-size: min(42px, calc((100vw - 32px) / 8.5));
       line-height: 1.1;
     }
     .hero__brain {
