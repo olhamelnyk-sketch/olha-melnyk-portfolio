@@ -34,6 +34,7 @@
   /* Light theme (default) — values from the Figma design */
   --bg: #f4f2f1;
   --surface: #fdfbf9;
+  --header-bg: #fefefe;
   --text: #272a30;
   --text-muted: #545454;
   --line: #cbcbcb;
@@ -54,6 +55,7 @@
   :root:not([data-theme='light']) {
     --bg: #141517;
     --surface: #1b1c1f;
+    --header-bg: #1b1c1f;
     --text: #eceae7;
     --text-muted: #a9a7a4;
     --line: #34363b;
@@ -71,6 +73,7 @@
 :root[data-theme='dark'] {
   --bg: #141517;
   --surface: #1b1c1f;
+  --header-bg: #1b1c1f;
   --text: #eceae7;
   --text-muted: #a9a7a4;
   --line: #34363b;
