@@ -128,6 +128,13 @@ img {
   max-width: 100%;
 }
 
+/* Phones: 16px side margins */
+@media (max-width: 640px) {
+  :root {
+    --gutter: 16px;
+  }
+}
+
 .container {
   width: 100%;
   max-width: calc(var(--container) + 2 * var(--gutter));
