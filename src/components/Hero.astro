@@ -18,7 +18,17 @@ import { contact } from '../data/contact';
         <h1 id="hero-title" class="hero__title">
           From complex problems to <em>clear</em> digital experiences.
         </h1>
-        <div class="hero__brain" role="img" aria-label="Line drawing of a brain"></div>
+        <div class="hero__brain" role="img" aria-label="Line drawing of a brain" data-brain>
+          <div class="hero__brain-art"></div>
+        </div>
+        <!-- Wobble filter: the curls ripple while the pointer is over the brain -->
+        <svg class="visually-hidden" width="0" height="0" aria-hidden="true" focusable="false">
+          <filter id="brain-wobble" x="-10%" y="-10%" width="120%" height="120%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="2" seed="3" result="noise"></feTurbulence>
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="0" xChannelSelector="R" yChannelSelector="G"
+            ></feDisplacementMap>
+          </filter>
+        </svg>
       </div>
 
       <div class="hero__bottom">
@@ -44,6 +54,51 @@ import { contact } from '../data/contact';
     </div>
   </div>
 </section>
+
+<script>
+  const brain = document.querySelector<HTMLElement>('[data-brain]');
+  const noise = document.querySelector('#brain-wobble feTurbulence');
+  const displace = document.querySelector('#brain-wobble feDisplacementMap');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  if (brain && noise && displace && !reduceMotion.matches) {
+    const MAX_SCALE = 22;
+    let strength = 0; // 0..1, eased towards the target
+    let target = 0;
+    let running = false;
+    let t = 0;
+
+    const frame = () => {
+      strength += (target - strength) * 0.08;
+      t += 0.012;
+      // Slowly drifting noise makes the curls keep changing while hovered
+      const fx = 0.012 + Math.sin(t) * 0.004;
+      const fy = 0.012 + Math.cos(t * 0.8) * 0.004;
+      noise.setAttribute('baseFrequency', `${fx.toFixed(4)} ${fy.toFixed(4)}`);
+      displace.setAttribute('scale', (strength * MAX_SCALE).toFixed(2));
+
+      if (target === 0 && strength < 0.005) {
+        displace.setAttribute('scale', '0');
+        brain.style.filter = '';
+        running = false;
+        return;
+      }
+      requestAnimationFrame(frame);
+    };
+
+    const start = (value: number) => {
+      target = value;
+      if (value > 0) brain.style.filter = 'url(#brain-wobble)';
+      if (!running) {
+        running = true;
+        requestAnimationFrame(frame);
+      }
+    };
+
+    brain.addEventListener('pointerenter', () => start(1));
+    brain.addEventListener('pointerleave', () => start(0));
+  }
+</script>
 
 <style>
   .hero__inner {
@@ -148,6 +203,11 @@ import { contact } from '../data/contact';
     width: clamp(140px, 23vw, 332px);
     aspect-ratio: 332 / 284;
     margin-right: clamp(0px, 1.5vw, 22px);
+  }
+
+  .hero__brain-art {
+    width: 100%;
+    height: 100%;
     background-color: var(--text);
     -webkit-mask: url('/images/brain.png') center / contain no-repeat;
     mask: url('/images/brain.png') center / contain no-repeat;
