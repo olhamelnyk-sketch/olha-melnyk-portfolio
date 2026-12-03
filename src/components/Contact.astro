@@ -9,7 +9,7 @@ import { contact } from '../data/contact';
       <h2 id="contact-label" class="section__label">Contact</h2>
 
       <h3 id="contact-title" class="contact__title">
-        Open to Junior UX/UI <span class="accent-serif">designer</span> roles.
+        Open to Junior <br class="contact__br" />UX/UI <span class="accent-serif">designer</span> roles.
       </h3>
 
       <p class="contact__text">
@@ -78,6 +78,11 @@ import { contact } from '../data/contact';
     font-weight: 700;
     line-height: 1.3;
     letter-spacing: -0.06em;
+  }
+
+  /* Line break before "UX/UI" on phones only */
+  .contact__br {
+    display: none;
   }
 
   .contact__title .accent-serif {
@@ -194,6 +199,10 @@ import { contact } from '../data/contact';
       flex-direction: column;
       align-items: flex-start;
     }
+    .contact__br {
+      display: block;
+    }
+
     /* Email row and links row share one grid: content on the left,
        the copy and CV buttons on the same right edge */
     .email {
