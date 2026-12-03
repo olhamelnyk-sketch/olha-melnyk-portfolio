@@ -245,13 +245,15 @@ import { contact } from '../data/contact';
       grid-template-columns: 1fr;
       gap: var(--space-24);
     }
+    /* Sized so the title never takes more than 3 lines on phones */
     .hero__title {
       max-width: none;
+      font-size: clamp(30px, 9vw, 40px);
       line-height: 1.1;
     }
     .hero__brain {
-      width: 150px;
-      justify-self: end;
+      width: min(240px, 70vw);
+      justify-self: center;
       margin-right: 0;
     }
     .hero__actions {
