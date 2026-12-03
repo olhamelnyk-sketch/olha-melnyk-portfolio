@@ -79,10 +79,41 @@ import { contact } from '../data/contact';
 
   /* Green dot with a soft ring, as in the design */
   .status__dot {
+    position: relative;
     width: 16px;
     height: 16px;
     border-radius: 50%;
     background: radial-gradient(circle, #388a3e 0 5px, #97b99a 5.5px);
+  }
+
+  /* Soft green ring that expands and fades, like a live indicator */
+  .status__dot::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: #388a3e;
+    opacity: 0.5;
+    animation: status-pulse 2s ease-out infinite;
+  }
+
+  @keyframes status-pulse {
+    0% {
+      transform: scale(0.6);
+      opacity: 0.5;
+    }
+    70%,
+    100% {
+      transform: scale(2.2);
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .status__dot::after {
+      animation: none;
+      opacity: 0;
+    }
   }
 
   .hero__main {
