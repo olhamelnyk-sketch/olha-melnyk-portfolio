@@ -1,54 +1,86 @@
-@import '@fontsource-variable/inter-tight';
+@import '@fontsource-variable/inter';
 @import '@fontsource-variable/jura';
 @import '@fontsource/instrument-serif/400-italic.css';
+@import '@fontsource/major-mono-display/400.css';
 
 /* ---------- Design tokens ---------- */
 :root {
-  --font-display: 'Inter Tight Variable', 'Inter Tight', system-ui, sans-serif;
+  --font-display: 'Inter Variable', 'Inter', system-ui, sans-serif;
   --font-body: 'Jura Variable', 'Jura', system-ui, sans-serif;
   --font-accent: 'Instrument Serif', Georgia, serif;
+  --font-logo: 'Major Mono Display', 'Jura Variable', monospace;
 
+  /* Layout: 1200px content column, 120px side margins at 1440px (as in Figma) */
   --container: 1200px;
-  --gutter: clamp(16px, 5vw, 120px);
-  --nav-height: 88px;
+  --gutter: clamp(20px, 8.34vw, 120px);
+  --nav-height: 72px;
 
-  /* Light theme (default) */
-  --bg: #edecea;
-  --surface: #ffffff;
-  --text: #26272d;
-  --text-muted: #6b6c72;
-  --line: #d6d5d2;
-  --accent: #d2552a;
-  --btn-bg: #26272d;
+  /* Fluid type scale (desktop value from Figma, shrinks on tablet and phone) */
+  --fs-display: clamp(42px, 6.4vw, 92px);
+  --fs-contact: clamp(34px, 4vw, 58px);
+  --fs-section: clamp(22px, 2.3vw, 32px);
+  --fs-title: clamp(24px, 2.3vw, 32px);
+  --fs-lead: clamp(16px, 1.5vw, 20px);
+  --fs-button: clamp(16px, 1.25vw, 18px);
+
+  /* Spacing steps */
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --section-pad: clamp(56px, 7vw, 100px);
+
+  /* Light theme (default) — values from the Figma design */
+  --bg: #f4f2f1;
+  --surface: #fdfbf9;
+  --text: #272a30;
+  --text-muted: #545454;
+  --line: #cbcbcb;
+  --accent: #c4471f;
+  --on-accent: #ffffff;
+  --btn-bg: #272a30;
   --btn-text: #ffffff;
+  --placeholder: #bebebe;
+  --footer-bg: #8f8987;
+  --footer-text: #ffffff;
 
   color-scheme: light;
 }
 
-/* Dark theme: follows the system unless the visitor picked light manually */
+/* Dark theme: follows the system unless the visitor picked light manually.
+   Warm graphite instead of pure black, same accent hue lifted for contrast. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --bg: #18191c;
-    --surface: #212226;
-    --text: #ecedef;
-    --text-muted: #9c9da3;
-    --line: #2e2f34;
-    --accent: #ee7a50;
-    --btn-bg: #ecedef;
-    --btn-text: #18191c;
+    --bg: #141517;
+    --surface: #1b1c1f;
+    --text: #eceae7;
+    --text-muted: #a9a7a4;
+    --line: #34363b;
+    --accent: #f0764d;
+    --on-accent: #141517;
+    --btn-bg: #eceae7;
+    --btn-text: #141517;
+    --placeholder: #2a2b30;
+    --footer-bg: #202125;
+    --footer-text: #b5b2af;
     color-scheme: dark;
   }
 }
 
 :root[data-theme='dark'] {
-  --bg: #18191c;
-  --surface: #212226;
-  --text: #ecedef;
-  --text-muted: #9c9da3;
-  --line: #2e2f34;
-  --accent: #ee7a50;
-  --btn-bg: #ecedef;
-  --btn-text: #18191c;
+  --bg: #141517;
+  --surface: #1b1c1f;
+  --text: #eceae7;
+  --text-muted: #a9a7a4;
+  --line: #34363b;
+  --accent: #f0764d;
+  --on-accent: #141517;
+  --btn-bg: #eceae7;
+  --btn-text: #141517;
+  --placeholder: #2a2b30;
+  --footer-bg: #202125;
+  --footer-text: #b5b2af;
   color-scheme: dark;
 }
 
@@ -89,6 +121,10 @@ a {
   text-decoration: none;
 }
 
+img {
+  max-width: 100%;
+}
+
 .container {
   width: 100%;
   max-width: calc(var(--container) + 2 * var(--gutter));
@@ -125,20 +161,50 @@ a {
   padding-block: 0;
 }
 
+/* A section is closed by a hairline, like in the design */
 .section > .container > .section__inner {
-  padding-block: 110px;
-  border-top: 1px solid var(--line);
+  padding-block: var(--section-pad);
+  border-bottom: 1px solid var(--line);
 }
 
 .section__label {
-  margin: 0 0 72px;
+  margin: 0;
   font-family: var(--font-body);
-  font-size: 28px;
-  font-weight: 400;
+  font-size: var(--fs-section);
+  font-weight: 600;
   line-height: 1.2;
-  letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--accent);
+}
+
+.section__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-16);
+  margin-bottom: clamp(40px, 6vw, 64px);
+}
+
+/* Small "text + arrow" link: see all, read more */
+.arrow-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--fs-button);
+  font-weight: 600;
+  line-height: 1.4;
+  transition: color 0.2s ease;
+}
+
+.arrow-link:hover {
+  color: var(--accent);
+}
+
+.icon {
+  display: block;
+  flex: none;
+  width: 1em;
+  height: 1em;
 }
 
 .num {
@@ -159,13 +225,6 @@ a {
 }
 
 @media (max-width: 640px) {
-  .section > .container > .section__inner {
-    padding-block: 72px;
-  }
-  .section__label {
-    margin-bottom: 44px;
-    font-size: 22px;
-  }
   .num {
     font-size: 36px;
   }

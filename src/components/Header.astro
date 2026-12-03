@@ -1,49 +1,27 @@
 ---
-// Top navigation: name on the left, links + theme switch on the right.
+import Icon from './Icon.astro';
+// Top navigation: name on the left, section links + theme switch on the right.
 ---
 
 <header class="header">
   <div class="container header__inner">
     <a href="/" class="logo" aria-label="Olha Melnyk — home">
-      <span>Olha</span>
-      <span>Melnyk</span>
+      <span>olha</span>
+      <span>melnyk</span>
     </a>
 
-    <nav class="nav" aria-label="Main">
-      <a href="#work">work</a>
-      <a href="#about">about</a>
-      <a href="/cv.pdf" download class="nav__cv">
-        CV
-        <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
-          <path d="M6 1v7M3 5.5 6 8.5l3-3M2 11h8" fill="none" stroke="currentColor" stroke-width="1.2" />
-        </svg>
-      </a>
+    <div class="header__right">
+      <nav class="nav" aria-label="Main">
+        <a href="/#work">work</a>
+        <a href="/#about">about</a>
+        <a href="/#contact">contact</a>
+      </nav>
 
       <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch colour theme">
-        <span class="theme-toggle__state theme-toggle__state--to-dark">
-          <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
-            <path
-              d="M10.5 7.4A4.6 4.6 0 0 1 4.6 1.5 4.6 4.6 0 1 0 10.5 7.4Z"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.1"
-              stroke-linejoin="round"></path>
-          </svg>
-          <span class="theme-toggle__text">dark</span>
-        </span>
-        <span class="theme-toggle__state theme-toggle__state--to-light">
-          <svg width="13" height="13" viewBox="0 0 13 13" aria-hidden="true">
-            <circle cx="6.5" cy="6.5" r="2.3" fill="none" stroke="currentColor" stroke-width="1.1"></circle>
-            <path
-              d="M6.5 .8v1.6M6.5 10.6v1.6M.8 6.5h1.6M10.6 6.5h1.6M2.5 2.5l1.1 1.1M9.4 9.4l1.1 1.1M2.5 10.5l1.1-1.1M9.4 3.6l1.1-1.1"
-              stroke="currentColor"
-              stroke-width="1.1"
-              stroke-linecap="round"></path>
-          </svg>
-          <span class="theme-toggle__text">light</span>
-        </span>
+        <span class="theme-toggle__icon theme-toggle__icon--moon"><Icon name="moon" size={16} /></span>
+        <span class="theme-toggle__icon theme-toggle__icon--sun"><Icon name="sun" size={16} /></span>
       </button>
-    </nav>
+    </div>
   </div>
 </header>
 
@@ -80,25 +58,30 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 24px;
+    gap: var(--space-24);
   }
 
   .logo {
     display: flex;
     flex-direction: column;
-    font-size: 21px;
-    line-height: 1.15;
-    font-weight: 400;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+    font-family: var(--font-logo);
+    font-size: 26px;
+    line-height: 0.995;
+    letter-spacing: -0.1em;
+  }
+
+  .header__right {
+    display: flex;
+    align-items: center;
+    gap: 36px;
   }
 
   .nav {
     display: flex;
     align-items: center;
-    gap: 32px;
-    font-size: 15px;
-    letter-spacing: 0.02em;
+    gap: 40px;
+    font-size: var(--fs-button);
+    font-weight: 600;
   }
 
   .nav a {
@@ -109,24 +92,17 @@
     color: var(--accent);
   }
 
-  .nav__cv {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-  }
-
   .theme-toggle {
     display: inline-flex;
     align-items: center;
-    height: 36px;
-    padding: 0 16px;
-    margin-left: 4px;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    padding: 0;
     border: 1px solid var(--text);
-    border-radius: 999px;
+    border-radius: 100px;
     background: transparent;
     color: var(--text);
-    font: inherit;
-    letter-spacing: inherit;
     cursor: pointer;
     transition: border-color 0.2s ease, color 0.2s ease;
   }
@@ -136,52 +112,60 @@
     color: var(--accent);
   }
 
-  .theme-toggle__state {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  /* Show "dark" in light mode, "light" in dark mode */
-  .theme-toggle__state--to-light {
+  /* Show the moon in light mode, the sun in dark mode */
+  .theme-toggle__icon--sun {
     display: none;
   }
-  :global(:root[data-theme='dark']) .theme-toggle__state--to-dark {
+  :global(:root[data-theme='dark']) .theme-toggle__icon--moon {
     display: none;
   }
-  :global(:root[data-theme='dark']) .theme-toggle__state--to-light {
+  :global(:root[data-theme='dark']) .theme-toggle__icon--sun {
     display: inline-flex;
   }
   @media (prefers-color-scheme: dark) {
-    :global(:root:not([data-theme='light'])) .theme-toggle__state--to-dark {
+    :global(:root:not([data-theme='light'])) .theme-toggle__icon--moon {
       display: none;
     }
-    :global(:root:not([data-theme='light'])) .theme-toggle__state--to-light {
+    :global(:root:not([data-theme='light'])) .theme-toggle__icon--sun {
       display: inline-flex;
     }
   }
 
-  @media (max-width: 640px) {
-    .header__inner {
-      height: 72px;
+  /* Tablet */
+  @media (max-width: 1024px) {
+    .header__right {
+      gap: var(--space-24);
     }
+    .nav {
+      gap: var(--space-24);
+    }
+  }
+
+  /* Phone */
+  @media (max-width: 640px) {
+    .logo {
+      font-size: 20px;
+    }
+    .header__right {
+      gap: var(--space-12);
+    }
+    .nav {
+      gap: var(--space-12);
+      font-size: 15px;
+    }
+    .theme-toggle {
+      width: 36px;
+      height: 36px;
+    }
+  }
+
+  @media (max-width: 380px) {
     .logo {
       font-size: 17px;
     }
     .nav {
-      gap: 16px;
+      gap: 10px;
       font-size: 14px;
-    }
-    /* Icon-only round toggle on phones */
-    .theme-toggle {
-      justify-content: center;
-      width: 34px;
-      height: 34px;
-      padding: 0;
-      margin-left: 0;
-    }
-    .theme-toggle__text {
-      display: none;
     }
   }
 </style>

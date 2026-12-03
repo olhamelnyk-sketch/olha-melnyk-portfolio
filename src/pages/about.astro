@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import About from '../components/About.astro';
+import Principles from '../components/Principles.astro';
+import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Base
+  title="About — Olha Melnyk, Junior UX/UI Designer"
+  description="From architecture to UX/UI: Olha Melnyk's path, design principles, process and tools.">
+  <Header />
+  <main>
+    <section class="page-intro">
+      <div class="container">
+        <p class="page-intro__kicker">About</p>
+        <h1 class="page-intro__title">
+          Architect by training, <span class="accent-serif">interface designer</span> by choice.
+        </h1>
+      </div>
+    </section>
+    <About />
+    <Principles />
+    <Contact />
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .page-intro {
+    padding-block: 112px 96px;
+  }
+
+  .page-intro__kicker {
+    margin: 0;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .page-intro__title {
+    max-width: 16ch;
+    margin: 24px 0 0;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(42px, 6vw, 84px);
+    line-height: 1.05;
+    letter-spacing: -0.05em;
+  }
+
+  .page-intro__title .accent-serif {
+    color: var(--accent);
+  }
+
+  @media (max-width: 640px) {
+    .page-intro {
+      padding-block: 64px 56px;
+    }
+  }
+</style>

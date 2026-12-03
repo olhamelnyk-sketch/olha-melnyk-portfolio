@@ -1,3 +1,7 @@
+---
+// Footer: copyright on the left, location on the right.
+---
+
 <footer class="footer">
   <div class="container">
     <div class="footer__inner">
@@ -8,15 +12,17 @@
 </footer>
 
 <style>
+  .footer {
+    background: var(--footer-bg);
+    color: var(--footer-text);
+  }
+
   .footer__inner {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
-    gap: 16px;
-    padding-block: 24px 64px;
-    border-top: 1px solid var(--line);
-    font-size: 11px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--text-muted);
+    gap: var(--space-8) var(--space-16);
+    padding-block: 34px 35px;
+    font-size: 16px;
   }
 </style>

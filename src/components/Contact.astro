@@ -1,87 +1,204 @@
 ---
-// TODO: add real links (email, LinkedIn, Behance profile) and put cv.pdf into /public.
-const links = [
-  { label: 'Email', href: '#contact' },
-  { label: 'LinkedIn', href: '#contact' },
-  { label: 'Behance', href: '#contact' },
-  { label: 'Download CV', href: '/cv.pdf', download: true },
-];
+import Icon from './Icon.astro';
+import { contact } from '../data/contact';
 ---
 
-<section id="contact" class="section" aria-labelledby="contact-title">
+<section id="contact" class="section" aria-labelledby="contact-label">
   <div class="container">
     <div class="section__inner contact">
-      <h2 id="contact-title" class="contact__title">
-        Open to Junior UX/UI <br class="contact__br" /><span class="accent-serif">Designer</span> roles.
-      </h2>
+      <h2 id="contact-label" class="section__label">Contact</h2>
 
-      <p class="contact__text">Product companies and digital agencies · Tallinn, remote or hybrid</p>
+      <h3 id="contact-title" class="contact__title">
+        Open to Junior UX/UI <span class="accent-serif">designer</span> roles.
+      </h3>
 
-      <ul class="contact__links">
-        {
-          links.map((link) => (
-            <li>
-              <a href={link.href} download={link.download}>
-                {link.label}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
+      <p class="contact__text">
+        Interested in opportunities with product companies and digital agencies. Based in Tallinn, open to hybrid and
+        remote roles
+      </p>
+
+      <div class="contact__row">
+        <div class="email">
+          <a href={`mailto:${contact.email}`} class="email__address">{contact.email}</a>
+          <button type="button" class="email__copy" data-copy={contact.email} aria-label="Copy email address">
+            <span class="email__icon email__icon--copy"><Icon name="copy" size={16} /></span>
+            <span class="email__icon email__icon--done"><Icon name="check" size={16} /></span>
+          </button>
+          <span class="visually-hidden" role="status" data-copy-status></span>
+        </div>
+
+        <div class="links">
+          <a href={contact.linkedin} class="links__social" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <Icon name="linkedin" size={40} />
+          </a>
+          <a href={contact.behance} class="links__social" target="_blank" rel="noopener" aria-label="Behance">
+            <Icon name="behance" size={40} />
+          </a>
+          <a href={contact.cv} download class="links__cv">
+            CV
+            <Icon name="download" size={16} />
+          </a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((button) => {
+    const status = button.parentElement?.querySelector('[data-copy-status]');
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy ?? '');
+      } catch (e) {
+        window.location.href = `mailto:${button.dataset.copy}`;
+        return;
+      }
+      button.classList.add('is-copied');
+      if (status) status.textContent = 'Email copied';
+      window.setTimeout(() => {
+        button.classList.remove('is-copied');
+        if (status) status.textContent = '';
+      }, 2000);
+    });
+  });
+</script>
+
 <style>
+  /* Last section before the footer: no closing hairline */
   .contact {
-    padding-bottom: 120px !important;
+    border-bottom: 0 !important;
   }
 
   .contact__title {
-    margin: 20px 0 0;
+    margin: clamp(32px, 5vw, 64px) 0 0;
+    max-width: 18em;
     font-family: var(--font-display);
-    font-size: clamp(44px, 6vw, 84px);
+    font-size: var(--fs-contact);
     font-weight: 700;
-    line-height: 1.1;
-    letter-spacing: -0.05em;
+    line-height: 1.3;
+    letter-spacing: -0.06em;
   }
 
   .contact__title .accent-serif {
-    margin-left: -0.04em;
+    letter-spacing: -0.06em;
     color: var(--accent);
-  }
-
-  @media (max-width: 640px) {
-    .contact__br {
-      display: none;
-    }
   }
 
   .contact__text {
-    margin: 44px 0 0;
-    font-size: 16px;
-    letter-spacing: 0.02em;
-    color: var(--text-muted);
+    max-width: 728px;
+    margin: var(--space-16) 0 0;
+    font-size: var(--fs-lead);
+    font-weight: 500;
+    line-height: 1.4;
   }
 
-  .contact__links {
+  .contact__row {
     display: flex;
     flex-wrap: wrap;
-    gap: 16px 40px;
-    margin: 56px 0 0;
-    padding: 0;
-    list-style: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-24) var(--space-32);
+    margin-top: var(--space-32);
   }
 
-  .contact__links a {
-    padding-bottom: 2px;
-    border-bottom: 1px solid var(--accent);
-    font-size: 17px;
-    letter-spacing: 0.02em;
+  .email {
+    display: flex;
+    align-items: center;
+    gap: var(--space-24);
+    min-width: 0;
+  }
+
+  .email__address {
+    font-size: clamp(20px, 2.3vw, 32px);
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: -0.06em;
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+    text-decoration-thickness: 1px;
+    overflow-wrap: anywhere;
     transition: color 0.2s ease;
   }
 
-  .contact__links a:hover {
+  .email__address:hover {
     color: var(--accent);
+  }
+
+  .email__copy {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid var(--text);
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+    transition: border-color 0.2s ease, color 0.2s ease;
+  }
+
+  .email__copy:hover,
+  .email__copy.is-copied {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .email__icon--done,
+  .is-copied .email__icon--copy {
+    display: none;
+  }
+  .is-copied .email__icon--done {
+    display: inline-flex;
+  }
+
+  .links {
+    display: flex;
+    align-items: center;
+    gap: var(--space-24);
+  }
+
+  .links__social {
+    display: inline-flex;
+    color: var(--accent);
+    transition: opacity 0.2s ease;
+  }
+
+  .links__social:hover {
+    opacity: 0.7;
+  }
+
+  .links__cv {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    height: 40px;
+    margin-left: 12px;
+    padding: 0 24px;
+    border: 1px solid var(--text);
+    font-size: var(--fs-button);
+    font-weight: 600;
+    transition: border-color 0.2s ease, color 0.2s ease;
+  }
+
+  .links__cv:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* Phone: email and links stack */
+  @media (max-width: 640px) {
+    .contact__row {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .links__cv {
+      margin-left: auto;
+    }
+    .links {
+      width: 100%;
+    }
   }
 </style>

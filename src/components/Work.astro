@@ -1,12 +1,14 @@
 ---
-// Project cards. Images go in `image` (e.g. '/work/wellmedic.jpg')
-// and `href` will point to the case page once it exists.
+import Icon from './Icon.astro';
+import { contact } from '../data/contact';
+
+// Project cards. Put a cover in `image` (e.g. '/work/wellmedic.jpg') to replace the grey
+// placeholder, and set `href` once the case page exists.
 interface Project {
   title: string;
   type: string;
   format: string;
   description: string;
-  placeholder: string;
   image?: string;
   href?: string;
 }
@@ -14,31 +16,17 @@ interface Project {
 const projects: Project[] = [
   {
     title: 'WellMedic+',
-    type: 'Healthcare SaaS platform',
+    type: 'Health care SaaS platform',
     format: 'Team of 3',
-    description: 'Study project. My part: the patient experience, from sign-up to finding a doctor, booking and payment.',
-    placeholder: 'Appointment & payment screen',
+    description:
+      'Study project. My contribution focused on the patient experience, from registration and doctor search to appointment booking and payment.',
   },
   {
     title: 'DigiDiary',
     type: 'Mobile school app',
     format: 'Team of 2',
-    description: 'Study project. My part: the student experience, almost all screens.',
-    placeholder: 'Student dashboard',
-  },
-  {
-    title: 'Art School',
-    type: 'Website redesign',
-    format: 'Solo',
-    description: 'Study project. Redesign of the Viljandi Art School website.',
-    placeholder: 'Before / after',
-  },
-  {
-    title: 'Tabletochki',
-    type: 'Charity landing concept',
-    format: 'Solo',
-    description: 'Concept charity landing page for Mother’s Day. Illustrations created by me together with AI.',
-    placeholder: 'Mobile hero + gift cards',
+    description:
+      'Study project. My contribution included designing most of the student-facing app screens, focusing on navigation and everyday usability.',
   },
 ];
 ---
@@ -46,7 +34,13 @@ const projects: Project[] = [
 <section id="work" class="section" aria-labelledby="work-title">
   <div class="container">
     <div class="section__inner">
-      <h2 id="work-title" class="section__label">Selected work</h2>
+      <div class="section__head">
+        <h2 id="work-title" class="section__label">Selected work</h2>
+        <a href={contact.behance} class="arrow-link" target="_blank" rel="noopener">
+          see all
+          <Icon name="arrow" size={20} />
+        </a>
+      </div>
 
       <div class="work-grid">
         {
@@ -54,12 +48,9 @@ const projects: Project[] = [
             const Tag = p.href ? 'a' : 'article';
             return (
               <Tag class="card" href={p.href}>
+                <h3 class="card__title">{p.title}</h3>
                 <div class="card__media">
-                  {p.image ? (
-                    <img src={p.image} alt={`${p.title} — ${p.placeholder}`} loading="lazy" />
-                  ) : (
-                    <span class="card__placeholder">[ {p.placeholder} ]</span>
-                  )}
+                  {p.image && <img src={p.image} alt={`${p.title} cover`} loading="lazy" />}
                 </div>
                 <div class="card__meta">
                   <span>
@@ -67,7 +58,6 @@ const projects: Project[] = [
                   </span>
                   <span>{p.format}</span>
                 </div>
-                <h3 class="card__title">{p.title}</h3>
                 <p class="card__text">{p.description}</p>
               </Tag>
             );
@@ -82,23 +72,35 @@ const projects: Project[] = [
   .work-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 76px;
-    row-gap: 72px;
+    gap: var(--space-32) clamp(24px, 6.4vw, 76px);
   }
 
   .card {
     display: block;
   }
 
+  .card__title {
+    margin: 0 0 var(--space-16);
+    font-family: var(--font-display);
+    font-size: var(--fs-title);
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: -0.06em;
+    transition: color 0.2s ease;
+  }
+
+  a.card:hover .card__title {
+    color: var(--accent);
+  }
+
   .card__media {
-    display: grid;
-    place-items: center;
-    aspect-ratio: 5 / 3;
+    aspect-ratio: 562 / 340;
     overflow: hidden;
-    background: var(--surface);
+    background: var(--placeholder);
   }
 
   .card__media img {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -109,52 +111,45 @@ const projects: Project[] = [
     transform: scale(1.03);
   }
 
-  .card__placeholder {
-    font-size: 12px;
-    letter-spacing: 0.04em;
-    color: var(--text-muted);
-  }
-
   .card__meta {
     display: flex;
     justify-content: space-between;
-    gap: 16px;
-    margin-top: 18px;
-    font-size: 12px;
-    letter-spacing: 0.06em;
+    gap: var(--space-16);
+    margin-top: 26px;
+    font-size: var(--fs-lead);
+    font-weight: 700;
+    line-height: 1.2;
     text-transform: uppercase;
     color: var(--accent);
   }
 
-  .card__title {
-    margin: 6px 0 0;
-    font-family: var(--font-display);
-    font-size: 40px;
-    font-weight: 700;
-    line-height: 1.15;
-    letter-spacing: -0.05em;
-  }
-
-  a.card:hover .card__title {
-    color: var(--accent);
-  }
-
   .card__text {
-    max-width: 450px;
-    margin: 12px 0 0;
-    font-size: 15px;
-    line-height: 1.6;
-    letter-spacing: 0.02em;
+    margin: 6px 0 0;
+    font-size: var(--fs-lead);
+    font-weight: 500;
+    line-height: 1.4;
     color: var(--text-muted);
   }
 
+  /* Tablet: cards stay side by side with tighter text */
   @media (max-width: 860px) {
+    .card__meta {
+      flex-direction: column;
+      gap: 2px;
+      margin-top: var(--space-16);
+    }
+  }
+
+  /* Phone: one card per row */
+  @media (max-width: 640px) {
     .work-grid {
       grid-template-columns: 1fr;
-      row-gap: 56px;
+      row-gap: 48px;
     }
-    .card__title {
-      font-size: 32px;
+    .card__meta {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 2px var(--space-16);
     }
   }
 </style>
