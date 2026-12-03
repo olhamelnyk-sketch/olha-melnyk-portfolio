@@ -209,6 +209,9 @@ import { contact } from '../data/contact';
       width: 100%;
       justify-content: space-between;
     }
+    .email__address {
+      font-size: clamp(18px, 6.6vw, 26px);
+    }
     .links {
       width: 100%;
     }
@@ -217,13 +220,10 @@ import { contact } from '../data/contact';
     }
   }
 
-  /* Very narrow phones: keep the address on one line */
+  /* Very narrow phones: tighter gap so the address stays on one line */
   @media (max-width: 380px) {
     .email {
       gap: var(--space-12);
-    }
-    .email__address {
-      font-size: 18px;
     }
   }
 </style>
