@@ -1,18 +1,6 @@
 ---
 import Icon from './Icon.astro';
 import { contact } from '../data/contact';
-import trace from '../data/brain-trace.json';
-
-// The brain is drawn once, stroke after stroke, as if a pen is leading the line.
-// Each stroke gets a duration proportional to its length, so the pen speed is constant.
-const SPEED = 2700; // px per second in the 900px-wide drawing space
-let clock = 0.2;
-const strokes = trace.paths.map((d, i) => {
-  const dur = Math.max(0.04, trace.lengths[i] / SPEED);
-  const stroke = { d, delay: clock.toFixed(3), dur: dur.toFixed(3) };
-  clock += dur + 0.03;
-  return stroke;
-});
 ---
 
 <section class="hero section" aria-labelledby="hero-title">
@@ -30,25 +18,7 @@ const strokes = trace.paths.map((d, i) => {
         <h1 id="hero-title" class="hero__title">
           From complex problems to <em>clear</em> digital&nbsp;experiences.
         </h1>
-        <div class="hero__brain" role="img" aria-label="Line drawing of a brain" data-brain>
-          <div class="hero__brain-art"></div>
-          <svg
-            class="hero__brain-draw"
-            viewBox={`0 0 ${trace.width} ${trace.height}`}
-            fill="none"
-            stroke="currentColor"
-            stroke-width={trace.strokeWidth}
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-            focusable="false">
-            {
-              strokes.map((st) => (
-                <path d={st.d} pathLength="1" style={`--delay:${st.delay}s;--dur:${st.dur}s`} />
-              ))
-            }
-          </svg>
-        </div>
+        <div class="hero__brain" role="img" aria-label="Line drawing of a brain"></div>
       </div>
 
       <div class="hero__bottom">
@@ -74,21 +44,6 @@ const strokes = trace.paths.map((d, i) => {
     </div>
   </div>
 </section>
-
-<script>
-  // Mark the drawing as finished when the last stroke ends (or after a safety timeout)
-  const root = document.documentElement;
-  if (root.classList.contains('brain-draw')) {
-    const paths = document.querySelectorAll<SVGPathElement>('.hero__brain-draw path');
-    const finish = () => root.classList.add('brain-done');
-    let last = 0;
-    paths.forEach((p) => {
-      const end = parseFloat(p.style.getPropertyValue('--delay')) + parseFloat(p.style.getPropertyValue('--dur'));
-      if (end > last) last = end;
-    });
-    window.setTimeout(finish, (last + 0.1) * 1000);
-  }
-</script>
 
 <style>
   .hero__inner {
@@ -187,60 +142,15 @@ const strokes = trace.paths.map((d, i) => {
     color: var(--accent);
   }
 
+  /* The drawing is a transparent PNG used as a mask,
+     so the line takes the current text colour in both themes. */
   .hero__brain {
-    position: relative;
     width: clamp(140px, 23vw, 332px);
     aspect-ratio: 332 / 284;
     margin-right: clamp(0px, 1.5vw, 22px);
-  }
-
-  /* The finished drawing is a transparent PNG used as a mask,
-     so the line takes the current text colour in both themes. */
-  .hero__brain-art {
-    position: absolute;
-    inset: 0;
     background-color: var(--text);
     -webkit-mask: url('/images/brain.png') center / contain no-repeat;
     mask: url('/images/brain.png') center / contain no-repeat;
-    transition: opacity 0.6s ease;
-  }
-
-  /* The pen: an SVG trace of the same line, only visible while drawing */
-  .hero__brain-draw {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    color: var(--text);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.6s ease;
-  }
-
-  /* First visit (class set by an inline script in <head> before first paint) */
-  :global(html.brain-draw) .hero__brain-art {
-    opacity: 0;
-  }
-  :global(html.brain-draw) .hero__brain-draw {
-    opacity: 1;
-  }
-  :global(html.brain-draw) .hero__brain-draw path {
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-    animation: brain-pen var(--dur) linear var(--delay) forwards;
-  }
-  /* Drawing finished: cross-fade to the crisp PNG */
-  :global(html.brain-draw.brain-done) .hero__brain-art {
-    opacity: 1;
-  }
-  :global(html.brain-draw.brain-done) .hero__brain-draw {
-    opacity: 0;
-  }
-
-  @keyframes brain-pen {
-    to {
-      stroke-dashoffset: 0;
-    }
   }
 
   .hero__bottom {

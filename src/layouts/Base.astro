@@ -29,16 +29,6 @@ const {
         }
       } catch (e) {}
     </script>
-    <!-- First visit only: let the hero brain draw itself (skipped for reduced motion) -->
-    <script is:inline>
-      try {
-        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (!reduce && location.pathname === '/' && !localStorage.getItem('brain-drawn')) {
-          document.documentElement.classList.add('brain-draw');
-          localStorage.setItem('brain-drawn', '1');
-        }
-      } catch (e) {}
-    </script>
   </head>
   <body>
     <slot />
